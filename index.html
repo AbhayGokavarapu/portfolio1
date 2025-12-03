@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Abhay Gokavarapu — Student Developer</title>
+<meta name="description" content="Portfolio of Abhay Gokavarapu — Student Developer. Projects: crypto investment tool, eye-tracking lab site, teacher-course allocation, elevator optimization." />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* Dark theme defaults */
+    --bg:#0b1120;
+    --bg-2:#071028;
+    --surface: rgba(255,255,255,0.03);
+    --border: rgba(255,255,255,0.06);
+
+    --text: #e9eefc;       /* primary text color (theme-aware) */
+    --muted: #98a0be;     /* secondary / muted text */
+    --card-bg: rgba(6,8,15,0.6);
+
+    --accent1:#6e57ff; --accent2:#ff5df4;
+    --radius:16px; --maxw:1100px;
+  }
+
+  /* Light theme overrides */
+  html.light{
+    --bg:#f6f8ff;
+    --bg-2:#ffffff;
+    --surface: rgba(2,6,23,0.02);
+    --border: rgba(10,12,20,0.06);
+
+    --text: #07102a;
+    --muted: #475569;
+    --card-bg: rgba(255,255,255,0.9);
+  }
+
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,Arial;
+    background:
+      radial-gradient(700px 420px at 8% 8%, rgba(110,87,255,0.06), transparent 8%),
+      radial-gradient(520px 360px at 92% 92%, rgba(255,93,244,0.03), transparent 8%),
+      linear-gradient(180deg,var(--bg),var(--bg-2));
+    color:var(--text);
+    -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    padding:28px;
+  }
+
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;display:flex;flex-direction:column;gap:28px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+  .brand{display:flex;gap:12px;align-items:center}
+  .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--bg-2)}
+  .who{display:flex;flex-direction:column}
+  .who h1{margin:0;font-size:20px;color:var(--text);font-weight:800}
+  .who p{margin:4px 0 0 0;font-size:13px;color:var(--muted)}
+  .controls{display:flex;gap:10px;align-items:center}
+  .btn{padding:10px 14px;border-radius:999px;border:none;cursor:pointer;font-weight:700}
+  .btn-primary{background:linear-gradient(90deg,var(--accent1),var(--accent2));color:var(--bg-2);box-shadow:0 12px 30px rgba(110,87,255,0.12)}
+  .btn-ghost{background:transparent;border:1px solid var(--border);padding:8px 12px;border-radius:10px;color:var(--muted);font-weight:700}
+
+  /* Hero */
+  .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:center;padding:20px;border-radius:18px;background:linear-gradient(180deg,var(--surface),transparent);border:1px solid var(--border)}
+  .eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:0.12em;color:var(--muted)}
+  .headline{font-size:34px;color:var(--text);margin-top:8px;line-height:1.02}
+  .headline .accent{background:linear-gradient(90deg,var(--accent1),var(--accent2));-webkit-background-clip:text;color:transparent}
+  .lead{color:var(--muted);margin-top:12px;max-width:62ch}
+  .hero-cta{display:flex;gap:12px;margin-top:16px}
+
+  .info-card{border-radius:14px;padding:16px;background:linear-gradient(180deg,var(--surface),transparent);border:1px solid var(--border);text-align:center}
+  .info-card h4{margin:0;color:var(--text)}
+  .small{font-size:13px;color:var(--muted);margin-top:8px}
+
+  /* Projects */
+  .section-head{display:flex;justify-content:space-between;align-items:end}
+  .section-title{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:0.12em}
+  .accent-line{height:4px;width:96px;border-radius:6px;background:linear-gradient(90deg,var(--accent1),var(--accent2));margin-top:8px}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+  @media(max-width:1100px){.grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:700px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr}}
+
+  .card{
+    position:relative; border-radius:14px;padding:16px;background:var(--card-bg);border:1px solid var(--border);
+    box-shadow:0 10px 30px rgba(2,6,23,0.45);overflow:hidden;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;
+    transform-origin:center;
+  }
+  .card:hover{transform:translateY(-8px) scale(1.01);box-shadow:0 28px 70px rgba(2,6,23,0.6)}
+  .card h3{margin:0;font-size:15px;color:var(--text);font-weight:800}
+  .meta{font-size:12px;color:var(--muted);margin-top:8px}
+  .card .glow{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg, rgba(110,87,255,0.04), rgba(255,93,244,0.02));opacity:0;transition:opacity .18s}
+  .card:hover .glow{opacity:1}
+
+  .card .cta-row{display:flex;gap:8px;margin-top:12px}
+  .btn-outline{padding:8px 10px;border-radius:10px;border:1px solid var(--border);background:transparent;color:var(--muted);font-weight:700}
+
+  /* modal */
+  .modal-wrap{position:fixed;left:0;right:0;top:0;bottom:0;display:none;align-items:end;justify-content:center;z-index:120}
+  .modal-wrap.open{display:flex;background:linear-gradient(rgba(2,6,23,0.45),rgba(2,6,23,0.45))}
+  .modal{width:100%;max-width:980px;border-radius:14px;background:linear-gradient(180deg,rgba(6,8,15,0.98),rgba(6,8,15,0.95));border:1px solid rgba(255,255,255,0.03);padding:20px;margin:22px;box-shadow:0 40px 120px rgba(2,6,23,0.8);overflow:auto;max-height:86vh}
+  .modal h2{margin:0;color:var(--text)}
+  .modal .meta{color:var(--muted);margin-top:8px}
+  .modal .desc{color:var(--muted);margin-top:12px;line-height:1.5}
+  .modal .tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .tag{padding:6px 10px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);font-weight:700}
+  .modal .buttons{display:flex;gap:10px;margin-top:16px}
+  .close-x{position:absolute;right:18px;top:14px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:var(--muted);padding:6px 8px;border-radius:8px;cursor:pointer}
+
+  footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">AG</div>
+        <div class="who">
+          <h1>Abhay Gokavarapu</h1>
+          <p>Student Developer — HTML · Python · Web</p>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="btn btn-ghost" id="themeToggle">Toggle Light / Dark</button>
+        <a class="btn btn-primary" href="mailto:abhaygokavarapu3@gmail.com">Email</a>
+      </div>
+    </header>
+
+    <section class="hero" id="hero">
+      <div>
+        <div class="eyebrow">Student • Builder • Problem solver</div>
+        <div class="headline">I build <span class="accent">practical</span> tools and web apps — shipped quickly, improved iteratively.</div>
+        <p class="lead">Recent work: probability-based crypto tool, interactive eye-tracking lab site, teacher-course automation, and elevator optimization for green buildings. Click a project to view details and code.</p>
+        <div class="hero-cta">
+          <button class="btn btn-primary" onclick="scrollToSection('work')">See projects</button>
+          <button class="btn btn-ghost" id="downloadResume">Download Resume</button>
+        </div>
+      </div>
+      <aside class="info-card">
+        <h4>Quick Info</h4>
+        <div class="small">CGPA: <strong style="color:var(--text)">6.94</strong></div>
+        <div class="small" style="margin-top:8px">Location: Bengaluru</div>
+        <div class="small" style="margin-top:8px">Open to paid internships</div>
+      </aside>
+    </section>
+
+    <section id="work">
+      <div class="section-head">
+        <div>
+          <div class="section-title">Featured Projects</div>
+          <div class="accent-line"></div>
+        </div>
+        <div style="color:var(--muted)">Interactive previews — click to open</div>
+      </div>
+
+      <div class="grid" style="margin-top:14px">
+        <!-- Card 1 -->
+        <article class="card" data-id="p1" tabindex="0" aria-label="Open Probability-Based Investment Tool" role="button">
+          <div class="glow"></div>
+          <h3>Probability-Based Investment Tool for Volatile Cryptocurrencies</h3>
+          <div class="meta">Jan 2025 — Present · Python · Plotly · NumPy · pandas</div>
+          <div class="cta-row">
+            <button class="btn-outline" onclick="openModal('p1')">View details</button>
+            <a class="btn-outline" href="#" target="_blank" onclick="return false">Repo</a>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="card" data-id="p2" tabindex="0" aria-label="Open Eye Tracking Lab Website" role="button">
+          <div class="glow"></div>
+          <h3>Eye Tracking & Computer Vision Lab Website</h3>
+          <div class="meta">May 2024 — Present · HTML · PHP · MySQL · UI</div>
+          <div class="cta-row">
+            <button class="btn-outline" onclick="openModal('p2')">View details</button>
+            <a class="btn-outline" href="#" target="_blank" onclick="return false">Live</a>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="card" data-id="p3" tabindex="0" aria-label="Open Teacher Course Allocation" role="button">
+          <div class="glow"></div>
+          <h3>Teacher-Course Allocation Module</h3>
+          <div class="meta">Oct 2024 — Nov 2024 · DBMS · WAMP · PHP</div>
+          <div class="cta-row">
+            <button class="btn-outline" onclick="openModal('p3')">View details</button>
+            <a class="btn-outline" href="#" target="_blank" onclick="return false">Demo</a>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="card" data-id="p4" tabindex="0" aria-label="Open Elevator Optimization" role="button">
+          <div class="glow"></div>
+          <h3>Weight-Aware Elevator Optimization for Green Buildings</h3>
+          <div class="meta">Oct 2024 · Python · Heuristics</div>
+          <div class="cta-row">
+            <button class="btn-outline" onclick="openModal('p4')">View details</button>
+            <a class="btn-outline" href="#" target="_blank" onclick="return false">Code</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <footer>© <span id="year"></span> Abhay Gokavarapu · Student Developer · abhaygokavarapu3@gmail.com</footer>
+  </div>
+
+  <!-- modal (one, reused) -->
+  <div class="modal-wrap" id="modalWrap" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-x" id="closeModal" aria-label="Close modal">Close</button>
+      <h2 id="modalTitle"></h2>
+      <div id="modalMeta" class="meta"></div>
+      <div id="modalDesc" class="desc"></div>
+      <div id="modalTags" class="tags" style="margin-top:12px"></div>
+      <div class="buttons" style="margin-top:16px">
+        <a id="modalRepo" class="btn-outline" target="_blank" rel="noopener">View Repo</a>
+        <a id="modalDemo" class="btn-outline" target="_blank" rel="noopener">Live / Notebook</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // --- Project data ---
+  const projects = {
+    p1: {
+      title: 'Probability-Based Investment Tool for Volatile Cryptocurrencies',
+      meta: 'Jan 2025 — Present · Python · Plotly · NumPy · pandas',
+      desc: `A Python-based tool that scans volatile cryptocurrency markets for consistent short-term swings (≈±2–3%). Uses probability models and statistical decision rules (not ML) to identify compounding opportunities with the aim of daily profit after fees and taxes. Focus is on newer tokens (≤1 year).`,
+      tags: ['Python','pandas','NumPy','Plotly'],
+      repo: '#', demo: '#'
+    },
+    p2: {
+      title: 'Eye Tracking and Computer Vision Lab Website',
+      meta: 'May 2024 — Present · HTML · PHP · MySQL · UI',
+      desc: `Developed a website to showcase the university lab's research. Integrated PHP + MySQL for content and added interactive computer-vision demos for an immersive experience.`,
+      tags: ['HTML','PHP','MySQL','UI Design'],
+      repo: '#', demo: '#'
+    },
+    p3: {
+      title: 'Teacher-Course Allocation Module',
+      meta: 'Oct 2024 — Nov 2024 · DBMS · WAMP · PHP',
+      desc: `Automated teacher-course assignment considering availability, specialization and workload. Uses constraint-aware heuristics and DB-backed logic to minimize conflicts and balance faculty load.`,
+      tags: ['DBMS','WAMP','PHP'],
+      repo: '#', demo: '#'
+    },
+    p4: {
+      title: 'Weight-Aware Elevator Optimization for Green Buildings',
+      meta: 'Oct 2024 · Python · Heuristics',
+      desc: `Optimization model scheduling elevator trips while managing weight constraints and energy efficiency. Uses greedy and nearest-neighbor heuristics to reduce wait times and energy usage.`,
+      tags: ['Python'],
+      repo: '#', demo: '#'
+    }
+  };
+
+  // fill year
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // theme toggle (persist)
+  const html = document.documentElement;
+  const stored = localStorage.getItem('theme');
+  if (stored === 'light') html.classList.add('light');
+  document.getElementById('themeToggle').addEventListener('click', ()=>{
+    html.classList.toggle('light');
+    localStorage.setItem('theme', html.classList.contains('light') ? 'light' : 'dark');
+  });
+
+  // open modal
+  const modalWrap = document.getElementById('modalWrap');
+  const modalTitle = document.getElementById('modalTitle');
+  const modalMeta = document.getElementById('modalMeta');
+  const modalDesc = document.getElementById('modalDesc');
+  const modalTags = document.getElementById('modalTags');
+  const modalRepo = document.getElementById('modalRepo');
+  const modalDemo = document.getElementById('modalDemo');
+  document.getElementById('closeModal').addEventListener('click', closeModal);
+
+  function openModal(id){
+    const p = projects[id];
+    if(!p) return;
+    modalTitle.textContent = p.title;
+    modalMeta.textContent = p.meta;
+    modalDesc.textContent = p.desc;
+    modalTags.innerHTML = '';
+    p.tags.forEach(t => {
+      const d = document.createElement('div'); d.className = 'tag'; d.textContent = t; modalTags.appendChild(d);
+    });
+    modalRepo.href = p.repo; modalDemo.href = p.demo;
+    modalWrap.classList.add('open'); modalWrap.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modalWrap.classList.remove('open'); modalWrap.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+  }
+
+  // wire card clicks & keyboard open
+  document.querySelectorAll('.card').forEach(card=>{
+    const id = card.getAttribute('data-id');
+    card.addEventListener('click', ()=> openModal(id));
+    card.addEventListener('keydown', (e)=> { if(e.key==='Enter' || e.key===' ') { e.preventDefault(); openModal(id); } });
+  });
+
+  // escape to close
+  document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeModal(); });
+
+  // download resume (simple text placeholder)
+  document.getElementById('downloadResume').addEventListener('click', (e)=>{
+    e.preventDefault();
+    const txt = `Abhay Gokavarapu\nStudent Developer\nEmail: abhaygokavarapu3@gmail.com\n\nProjects:\n- Probability-Based Investment Tool\n- Eye Tracking Lab Website\n- Teacher-Course Allocation\n- Weight-Aware Elevator Optimization\n\n(Replace with your full PDF resume)` ;
+    const blob = new Blob([txt], {type:'text/plain'}); const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'Abhay_Gokavarapu_resume.txt'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=> URL.revokeObjectURL(url),1500);
+  });
+
+  // close modal when clicking outside
+  modalWrap.addEventListener('click', (e)=>{ if(e.target === modalWrap) closeModal(); });
+
+  // scroll helper
+  function scrollToSection(id){
+    const el = document.getElementById(id);
+    if(el) el.scrollIntoView({behavior:'smooth', block:'start'});
+  }
+  window.scrollToSection = scrollToSection;
+</script>
+</body>
+</html>
